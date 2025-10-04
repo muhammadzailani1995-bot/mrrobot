@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR ROBOT Voucher</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="lang">
+    <a href="/?lang=bm">BM</a> | <a href="/?lang=en">EN</a>
+</div>
+
+<h1>MR ROBOT</h1>
+
+{% if lang == 'bm' %}
+<p>Satu voucher RM1.40<br>
+Terpakai untuk semua voucher.</p>
+<p>Buat pembayaran melalui QR di bawah:</p>
+{% else %}
+<p>Each voucher RM1.40<br>
+Valid for all voucher types.</p>
+<p>Make payment using QR below:</p>
+{% endif %}
+
+<img src="/static/qr.png" class="qr">
+
+{% if lang == 'bm' %}
+<p>Screenshot bukti pembayaran dan hantar kepada seller.</p>
+{% else %}
+<p>Screenshot payment proof and send to the seller.</p>
+{% endif %}
+
+<form action="/contact" method="POST">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <label>
+        {% if lang == 'bm' %}Pilih voucher:{% else %}Choose voucher:{% endif %}
+    </label>
+    <select name="voucher" required>
+        <option>ZUS COFFEE VOUCHER</option>
+        <option>KFC VOUCHER</option>
+        <option>CHAGEE VOUCHER</option>
+        <option>TEALIVE VOUCHER</option>
+    </select>
+    <button type="submit">
+        {% if lang == 'bm' %}Hantar{% else %}Send{% endif %}
+    </button>
+</form>
+</body>
+</html>
